@@ -1,0 +1,5 @@
+import {Header,Footer} from "@/components/portfolio";
+import {achievements,certifications,profile} from "@/data/portfolio";
+import Link from "next/link";
+export const metadata={title:"Resume"};
+export default function ResumePage(){return <><Header/><main className="section min-h-screen pt-40"><p className="eyebrow">Resume</p><h1 className="section-title">{profile.name}</h1><p className="mt-3 text-slate-300">{profile.tagline}</p><a className="button-primary mt-8" href="/Apoorv_Varshneya_Resume.pdf" download>Download PDF</a><div className="mt-12 grid gap-5 md:grid-cols-2"><div className="glass rounded-3xl p-7"><h2 className="font-display text-xl">Certifications</h2><ul className="mt-5 space-y-3 text-sm leading-6 text-slate-300">{certifications.map(c=><li key={c}>{c}</li>)}</ul></div><div className="glass rounded-3xl p-7"><h2 className="font-display text-xl">Achievements</h2><ul className="mt-5 space-y-3 text-sm leading-6 text-slate-300">{achievements.map(a=><li key={a}>{a}</li>)}</ul></div></div><Link className="mt-8 inline-block text-cyan" href="/experience">View full experience →</Link></main><Footer/></>}

@@ -1,0 +1,4 @@
+import {Header,Footer} from "@/components/portfolio";
+import {experiences} from "@/data/portfolio";
+export const metadata={title:"Experience"};
+export default function ExperiencePage(){return <><Header/><main className="section min-h-screen pt-40"><p className="eyebrow">Professional experience</p><h1 className="section-title">Close to the board. Focused on the outcome.</h1><div className="mt-12 space-y-5">{experiences.map(e=><article className="glass rounded-3xl p-7" key={e.company}><div className="flex flex-wrap items-baseline justify-between gap-2"><div><h2 className="font-display text-2xl">{e.role}</h2><p className="mt-1 text-slate-400">{e.company}</p></div><p className="font-mono text-xs text-cyan">{e.period}</p></div><ul className="mt-6 space-y-3 text-sm leading-6 text-slate-300">{e.points.map(p=><li className="flex gap-3" key={p}><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-mint"/>{p}</li>)}</ul></article>)}</div></main><Footer/></>}
